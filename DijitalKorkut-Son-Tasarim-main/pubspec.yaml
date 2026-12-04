@@ -2,8 +2,10 @@ name: dijital_korkut
 description: Dede Korkut hikayeleri, kitaplar ve tanitim videosu.
 publish_to: none
 version: 1.2.0+3
+
 environment:
   sdk: '>=3.3.0 <4.0.0'
+
 dependencies:
   flutter:
     sdk: flutter
@@ -20,6 +22,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_launcher_icons: ^0.14.3
+
 flutter:
   uses-material-design: true
   assets:
@@ -30,7 +33,8 @@ flutter:
 
 flutter_launcher_icons:
   android: true
-  ios: true
+  ios: false
   image_path: "assets/images/logo.png"
   adaptive_icon_background: "#FAF6EC"
   adaptive_icon_foreground: "assets/images/logo.png"
+```
