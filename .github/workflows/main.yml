@@ -1,0 +1,63 @@
+name: Android APK Olustur
+
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Flutter kur
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Android dosyalarını oluştur
+        run: |
+          rm -rf android
+          flutter create --platforms=android .
+
+      - name: Paketleri yükle
+        run: flutter pub get
+
+      - name: Uygulama simgesini oluştur
+        run: dart run flutter_launcher_icons
+
+      - name: APK oluştur
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease -x :app:lintVitalAnalyzeRelease -x :app:lintVitalRelease -x :app:lintRelease
+
+      - name: APK dosyasını bul
+        run: |
+          mkdir -p apk
+          echo "APK dosyaları aranıyor..."
+          find . -type f -name "*.apk" -print
+          APK=$(find . -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "HATA: APK dosyası oluşturulamadı."
+            exit 1
+          fi
+          echo "Bulunan dosya: $APK"
+          cp "$APK" apk/Dijital-Korkut.apk
+
+      - name: APK dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dijital-Korkut-APK
+          path: apk/Dijital-Korkut.apk
+          if-no-files-found: error
