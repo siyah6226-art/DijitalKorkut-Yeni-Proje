@@ -37,4 +37,3 @@ flutter_launcher_icons:
   image_path: "assets/images/logo.png"
   adaptive_icon_background: "#FAF6EC"
   adaptive_icon_foreground: "assets/images/logo.png"
-```
