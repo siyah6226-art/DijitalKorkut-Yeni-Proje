@@ -26,33 +26,33 @@ jobs:
           channel: stable
 
       - name: Android dosyalarını oluştur
+        working-directory: DijitalKorkut-Son-Tasarim-main
         run: |
           rm -rf android
-          flutter create --platforms=android .
+          flutter create --project-name dijital_korkut --platforms=android .
 
       - name: Paketleri yükle
+        working-directory: DijitalKorkut-Son-Tasarim-main
         run: flutter pub get
 
       - name: Uygulama simgesini oluştur
+        working-directory: DijitalKorkut-Son-Tasarim-main
         run: dart run flutter_launcher_icons
 
       - name: APK oluştur
+        working-directory: DijitalKorkut-Son-Tasarim-main/android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew :app:assembleRelease -x :app:lintVitalAnalyzeRelease -x :app:lintVitalRelease -x :app:lintRelease
 
       - name: APK dosyasını bul
         run: |
           mkdir -p apk
-          echo "APK dosyaları aranıyor..."
-          find . -type f -name "*.apk" -print
-          APK=$(find . -type f -name "*.apk" | head -n 1)
+          APK=$(find DijitalKorkut-Son-Tasarim-main -type f -name "*.apk" | head -n 1)
           if [ -z "$APK" ]; then
             echo "HATA: APK dosyası oluşturulamadı."
             exit 1
           fi
-          echo "Bulunan dosya: $APK"
           cp "$APK" apk/Dijital-Korkut.apk
 
       - name: APK dosyasını yükle
